@@ -271,7 +271,8 @@ export default function EditorPage({ auth, document, collaborators = [] }) {
 
     useEffect(() => {
         const doc = new Y.Doc();
-        const prov = new HocuspocusProvider({ url: 'ws://localhost:1234', name: `document-${document.id}`, document: doc });
+        const wsUrl = `ws://${window.location.hostname}:1234`;
+        const prov = new HocuspocusProvider({ url: wsUrl, name: `document-${document.id}`, document: doc });
         setYdoc(doc); setProvider(prov);
         prov.on('synced', () => { setStatus('connected'); setIsSynced(true); prov.awareness.setLocalStateField('user', currentUser); });
         prov.awareness.on('change', () => {
